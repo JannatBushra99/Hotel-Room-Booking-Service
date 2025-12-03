@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management Login</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<div class="login-container">
+    <div class="image-section">
+        <img src="images/night2.jpg" alt="Hotel Management Login Image">
+    </div>
+    <div class="form-section">
+        <h2>Login</h2>
+        <form  method="post" th:action="@{/login}" th:object="${dto}">
+            <label for="userType">User Type</label>
+            <select id="userType" name="userType">
+                <option value="admin">Admin</option>
+                <option value="staff">User</option>
+            </select>
+
+            <label for="username">User Name</label>
+            <input type="text" id="username" th:field="*{userName}" name="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" name="password" required>
+
+            <div class="button-group">
+                <button type="submit">OK</button>
+                <button type="reset">Cancel</button>
+            </div>
+
+            <div class="links">
+                <a href="/register">Don't have an account?</a> | <a href="/register">Click Here</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Hotel Rooms</title>
+    <link rel="stylesheet" href="css/room.css">
+</head>
+<body>
+<section class="room-banner">
+    <div class="overlay"></div>
+    <div class="booking-box">
+        <h2>Book Your Reservation!</h2>
+        <form method="post" th:action="@{/rooms}" th:object="${dto}">
+           <!-- <label>Email</label>
+            <input type="hidden" th:field="*{email}" required>-->
+
+            <label>Check In</label>
+            <input type="date" th:field="*{checkIn}" required>
+
+
+            <label>Check Out</label>
+            <input type="date" th:field="*{checkOut}" required>
+
+            <label>Adults</label>
+            <input type="number" min="1" value="1" th:field="*{adults}" required>
+
+            <label>Children</label>
+            <input type="number" min="0" value="0" th:field="*{children}">
+
+            <label>Room</label>
+            <select th:field="*{roomType}" required>
+                <option value="">Select a type</option> <!-- Empty value for default selection -->
+                <option value="Single">Single</option>
+                <option value="Double">Double</option>
+                <option value="Luxury Suite">Luxury Suite</option>
+                <option value="Presidential Suite">Presidential Suite</option>
+            </select>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </div>
+</section>
+</body>
+</html>

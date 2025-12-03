@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management Registration</title>
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+<div class="register-container">
+    <div class="image-section">
+        <img src="images/night3.jpg" alt="Hotel Management Registration Image">
+    </div>
+    <div class="form-section">
+        <h2>Register</h2>
+        <form method="post" th:action="@{/register}" th:object="${dto}" >
+            <label for="userType">User Type</label>
+            <select id="userType" name="userType">
+                <option value="Admin">Admin</option>
+                <option value="User">User</option>
+            </select>
+
+            <label for="username">User Name</label>
+            <input type="text" id="username" th:field="*{userName}" name="username" required>
+
+            <label for="phoneNumber">Phone Number</label>
+            <input type="text" id="phoneNumber" th:field="*{phoneNumber}" name="phoneNumber" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" th:field="*{email}" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" name="password" required>
+
+            <div class="button-group">
+                <button type="submit">Register</button>
+            </div>
+
+            <div class="links">
+                <a href="/login">Already have an account? Login</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
